@@ -37,7 +37,7 @@ data class ScanDoc(
 /**
  * Stores every document privately on the phone:
  *   files/docs/<id>/meta.json   (name, date, page order)
- *   files/docs/<id>/pages/*.jpg (the cleaned page images)
+ *   files/docs/<id>/pages/<n>.jpg (the cleaned page images)
  * PDFs are generated on demand, so pages can be added, removed, rotated and reordered.
  */
 class DocRepository(private val context: Context) {
