@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -35,3 +35,10 @@ jobs:
           name: FayazScan-APK
           path: dist/FayazScan.apk
           if-no-files-found: error
+      - name: Publish APK to apk branch
+        run: |
+          cd dist
+          git init -q -b apk
+          git add FayazScan.apk
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "APK from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk
