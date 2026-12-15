@@ -592,6 +592,7 @@ private fun ToolsTab(actions: AppActions) {
 
 @Composable
 private fun MeTab(prefs: Prefs, actions: AppActions) {
+    val context = LocalContext.current
     var size by remember { mutableStateOf(prefs.pageSize) }
     var quality by remember { mutableStateOf(prefs.quality) }
     Column(
@@ -611,7 +612,7 @@ private fun MeTab(prefs: Prefs, actions: AppActions) {
                 Text(stringResource(R.string.tagline), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimary)
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "No ads · No account · No tracking. Your scans stay on this phone.",
+                    "by FN Developers · No ads · No account · No tracking. Your scans stay on this phone.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f),
                 )
@@ -636,6 +637,23 @@ private fun MeTab(prefs: Prefs, actions: AppActions) {
         }
         SettingsCard("About") {
             Text("Version 2.0", style = MaterialTheme.typography.bodyMedium)
+            Text("Developed by FN Developers", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+            Text(
+                "www.Freelancingnetwork.org",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+                textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
+                modifier = Modifier.clickable {
+                    try {
+                        context.startActivity(
+                            android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse("https://www.freelancingnetwork.org"))
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    } catch (e: Exception) {
+                        toast(context, "No browser found")
+                    }
+                },
+            )
             Text(
                 "Scanning uses Google's on-device document scanner (part of Google Play services). Text reading and QR scanning also run on the phone, with no internet needed.",
                 style = MaterialTheme.typography.bodySmall,
