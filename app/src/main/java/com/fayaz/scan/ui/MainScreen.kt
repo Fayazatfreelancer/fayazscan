@@ -608,7 +608,27 @@ private fun MeTab(prefs: Prefs, actions: AppActions) {
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(Modifier.padding(20.dp)) {
-                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimary)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.foundation.Image(
+                        painter = androidx.compose.ui.res.painterResource(R.drawable.ic_launcher_foreground),
+                        contentDescription = "FN Scan logo",
+                        modifier = Modifier
+                            .size(72.dp)
+                            .background(Color.White.copy(alpha = 0.15f), RoundedCornerShape(18.dp)),
+                    )
+                    Spacer(Modifier.width(14.dp))
+                    Column {
+                        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimary)
+                        Text(
+                            "www.Freelancingnetwork.org",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
+                            modifier = Modifier.clickable { openWebsite(context) },
+                        )
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
                 Text(stringResource(R.string.tagline), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimary)
                 Spacer(Modifier.height(8.dp))
                 Text(
@@ -643,16 +663,7 @@ private fun MeTab(prefs: Prefs, actions: AppActions) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.primary,
                 textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
-                modifier = Modifier.clickable {
-                    try {
-                        context.startActivity(
-                            android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse("https://www.freelancingnetwork.org"))
-                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                        )
-                    } catch (e: Exception) {
-                        toast(context, "No browser found")
-                    }
-                },
+                modifier = Modifier.clickable { openWebsite(context) },
             )
             Text(
                 "Scanning uses Google's on-device document scanner (part of Google Play services). Text reading and QR scanning also run on the phone, with no internet needed.",
@@ -675,5 +686,16 @@ private fun SettingsCard(title: String, content: @Composable () -> Unit) {
             Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             content()
         }
+    }
+}
+
+private fun openWebsite(context: android.content.Context) {
+    try {
+        context.startActivity(
+            android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse("https://www.freelancingnetwork.org"))
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
+    } catch (e: Exception) {
+        toast(context, "No browser found")
     }
 }
