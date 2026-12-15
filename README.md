@@ -1,4 +1,4 @@
-# FayazScan — document scanner for Android (no ads)
+# FN Scan — document scanner for Android (no ads)
 
 A clean, ad-free document scanner app.
 
@@ -7,8 +7,12 @@ A clean, ad-free document scanner app.
 - **Filters**: colour, grayscale, black & white and auto-enhance, plus shadow, stain and finger removal
 - **Import from gallery**: turn existing photos into scans
 - **Multi-page documents**: add pages later, reorder, rotate and delete pages
-- **PDF export**: share a PDF (WhatsApp, Gmail…) or save it to `Downloads/FayazScan`
+- **PDF export**: share a PDF (WhatsApp, Gmail…) or save it to `Downloads/FN Scan`
 - **OCR**: extract text from any document and copy or share it (works offline)
+- **Folders, search, sort, grid or list view**; long-press to select, share, move, merge or delete several documents
+- **Tools**: ID card (front and back on one page), book mode (splits a two-page photo), QR/barcode scanner, photo to text, import PDF
+- **Page editor**: filters (magic color, lighten, grayscale, black & white), crop, pen and highlighter, add text, add your signature
+- **PDF options**: page size (fit, A4, Letter), quality, watermark and password protection; save pages as JPG to the gallery
 - **Search, rename and delete** documents
 - Light and dark mode, double-tap to zoom pages
 - **No ads, no account, no internet permission.** Scans stay on the phone.

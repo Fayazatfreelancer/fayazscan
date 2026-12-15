@@ -53,22 +53,27 @@ import java.io.File
 // ---------- brand theme ----------
 
 private val LightColors = lightColorScheme(
-    primary = Color(0xFF0B57D0),
+    primary = Color(0xFF2563EB),
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFD8E2FF),
-    onPrimaryContainer = Color(0xFF001A41),
-    secondary = Color(0xFF00A884),
-    onSecondary = Color.White,
-    background = Color(0xFFF7F9FC),
-    surface = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFDCE6FF),
+    onPrimaryContainer = Color(0xFF0A2472),
+    secondary = Color(0xFFF59E0B),
+    onSecondary = Color(0xFF1F1300),
+    secondaryContainer = Color(0xFFFFEDC2),
+    onSecondaryContainer = Color(0xFF3A2600),
+    background = Color(0xFFF3F5FA),
+    surface = Color(0xFFF3F5FA),
+    surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFFFFFFF),
 )
 
 private val DarkColors = darkColorScheme(
-    primary = Color(0xFFAEC6FF),
-    onPrimary = Color(0xFF002E69),
-    primaryContainer = Color(0xFF0B3F94),
-    onPrimaryContainer = Color(0xFFD8E2FF),
-    secondary = Color(0xFF4FD8B0),
+    primary = Color(0xFF9DB8FF),
+    onPrimary = Color(0xFF002A78),
+    primaryContainer = Color(0xFF1D46B8),
+    onPrimaryContainer = Color(0xFFDCE6FF),
+    secondary = Color(0xFFFBBF24),
+    onSecondary = Color(0xFF2A1C00),
 )
 
 @Composable
@@ -104,6 +109,17 @@ fun shareFile(context: Context, file: File, mime: String) {
     val send = Intent(Intent.ACTION_SEND).apply {
         type = mime
         putExtra(Intent.EXTRA_STREAM, uri)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    context.startActivity(Intent.createChooser(send, "Share").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+}
+
+fun shareFiles(context: Context, files: List<File>, mime: String) {
+    if (files.size == 1) return shareFile(context, files[0], mime)
+    val uris = ArrayList(files.map { FileProvider.getUriForFile(context, context.packageName + ".fileprovider", it) })
+    val send = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+        type = mime
+        putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     context.startActivity(Intent.createChooser(send, "Share").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -179,11 +195,11 @@ fun BusyOverlay(label: String) {
 }
 
 @Composable
-fun RenameDialog(initial: String, onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
+fun RenameDialog(initial: String, title: String = "Rename", onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
     var text by remember { mutableStateOf(initial) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Rename") },
+        title = { Text(title) },
         text = {
             OutlinedTextField(
                 value = text,

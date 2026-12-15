@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.RotateRight
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -53,6 +54,7 @@ fun PageScreen(
     startIndex: Int,
     version: Int,
     onBack: () -> Unit,
+    onEdit: (Int) -> Unit,
     work: Work,
 ) {
     val context = LocalContext.current
@@ -83,6 +85,9 @@ fun PageScreen(
                 },
                 title = { Text("Page ${current + 1} of ${doc.pages.size}") },
                 actions = {
+                    IconButton(onClick = { onEdit(current) }) {
+                        Icon(Icons.Filled.Tune, contentDescription = "Edit")
+                    }
                     IconButton(onClick = { work("Rotating…") { repo.rotatePage(id, current) } }) {
                         Icon(Icons.Filled.RotateRight, contentDescription = "Rotate")
                     }
